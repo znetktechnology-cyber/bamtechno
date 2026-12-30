@@ -1,0 +1,3295 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b5cc5" />
+    <meta
+      name="description"
+      content="مدونة المبرمج: مقالات ودروس وفيديوهات وبرامج عربية لتعلم البرمجة وتطوير الويب."
+    />
+    <title>المبرمج عبدالرحمن محمد</title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://i.postimg.cc/htt8nRPN/3364b8d3-a08a-4ed3-8f1f-7b0df185c452.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* أساسيات الهوية والتنسيق */
+      :root {
+        --blue: #1264c8;
+        --blue-dark: #083c83;
+        --blue-deep: #072b5c;
+        --sky: #eaf4ff;
+        --sky-2: #f5f9ff;
+        --ink: #14243a;
+        --muted: #65758b;
+        --line: #e4ebf4;
+        --white: #fff;
+        --shadow: 0 14px 40px rgba(20, 70, 130, 0.09);
+        --radius: 20px;
+        --surface: #fff;
+        --page: #f7faff;
+        --green: #16835d;
+        --red: #c54149;
+        --gold: #e9a832;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 110px;
+      }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: "Cairo", Tahoma, Arial, sans-serif;
+        line-height: 1.8;
+      }
+      body.dark {
+        --ink: #e9f1fb;
+        --muted: #aab9cd;
+        --line: #273b54;
+        --white: #13243a;
+        --surface: #102037;
+        --page: #0a1728;
+        --sky: #132d4a;
+        --sky-2: #112238;
+        --shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+      }
+      .container {
+        width: min(1180px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+      .skip-link {
+        position: absolute;
+        top: -80px;
+        right: 16px;
+        background: var(--blue);
+        color: #fff;
+        padding: 10px 16px;
+        z-index: 1000;
+        border-radius: 10px;
+      }
+      .skip-link:focus {
+        top: 12px;
+      }
+      .topline {
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          #68c8ff,
+          var(--blue),
+          var(--blue-deep)
+        );
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: color-mix(in srgb, var(--surface) 94%, transparent);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-inner {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .brand img {
+        width: 49px;
+        height: 49px;
+        object-fit: contain;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .brand-name {
+        font-weight: 800;
+        color: var(--blue-dark);
+        font-size: 1.12rem;
+        line-height: 1.3;
+      }
+      .dark .brand-name {
+        color: #74b9ff;
+      }
+      .brand-sub {
+        font-size: 0.69rem;
+        color: var(--muted);
+      }
+      .main-nav {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        flex: 1;
+        justify-content: center;
+      }
+      .nav-link {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 9px 11px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+        transition: 0.2s;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background: var(--sky);
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--blue);
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        transition: 0.2s;
+      }
+      .icon-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+      .upload-mini {
+        width: 34px;
+        height: 34px;
+        border: 0;
+        border-radius: 9px;
+        background: #e9f3ff;
+        color: var(--blue);
+        font-size: 1rem;
+        opacity: 0.75;
+      }
+      .mobile-toggle {
+        display: none;
+      }
+      .page-progress {
+        height: 3px;
+        background: transparent;
+        position: absolute;
+        bottom: -1px;
+        right: 0;
+        left: 0;
+      }
+      .page-progress span {
+        height: 100%;
+        width: 0;
+        display: block;
+        background: #58aaff;
+        transition: width 0.1s;
+      }
+      /* تخطيط المحتوى العام */
+      main {
+        min-height: 65vh;
+      }
+      .view {
+        display: none;
+        animation: fade-in 0.35s ease both;
+      }
+      .view.active {
+        display: block;
+      }
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .section-pad {
+        padding: 54px 0;
+      }
+      .hero {
+        padding: 62px 0 52px;
+        background:
+          radial-gradient(
+            ellipse at 8% 8%,
+            rgba(100, 183, 255, 0.22),
+            transparent 35%
+          ),
+          linear-gradient(135deg, var(--sky-2), var(--surface));
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 48px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--blue);
+        background: var(--sky);
+        padding: 6px 13px;
+        border-radius: 99px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .eyebrow:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #41a4ff;
+      }
+      .hero h1 {
+        font-size: clamp(2.25rem, 5vw, 4.1rem);
+        line-height: 1.28;
+        letter-spacing: -1.4px;
+        margin: 18px 0;
+        color: var(--blue-deep);
+      }
+      .dark .hero h1 {
+        color: #e6f2ff;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--blue);
+      }
+      .hero-copy {
+        font-size: 1.07rem;
+        color: var(--muted);
+        max-width: 650px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+      }
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 13px;
+        padding: 11px 19px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 24px rgba(18, 100, 200, 0.16);
+      }
+      .btn-primary {
+        background: var(--blue);
+        color: #fff;
+      }
+      .btn-secondary {
+        background: var(--surface);
+        border-color: var(--line);
+        color: var(--blue);
+      }
+      .btn-quiet {
+        background: var(--sky);
+        color: var(--blue);
+      }
+      .btn-danger {
+        background: #fff0f0;
+        color: var(--red);
+        border-color: #f5d7d7;
+      }
+      .hero-art {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 340px;
+      }
+      .hero-logo {
+        width: min(320px, 76%);
+        aspect-ratio: 1;
+        object-fit: contain;
+        border-radius: 50%;
+        box-shadow: 0 24px 70px rgba(27, 94, 158, 0.16);
+        background: #fff;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-orbit {
+        position: absolute;
+        width: 340px;
+        height: 220px;
+        border: 1px solid rgba(18, 100, 200, 0.22);
+        border-radius: 50%;
+        transform: rotate(-24deg);
+      }
+      .hero-orbit:after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        right: 45px;
+        width: 14px;
+        height: 14px;
+        background: #58b8ff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 8px rgba(88, 184, 255, 0.15);
+      }
+      .search-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 7px 9px 7px 14px;
+        border-radius: 16px;
+        box-shadow: 0 8px 26px rgba(18, 68, 120, 0.06);
+        max-width: 650px;
+        margin-top: 28px;
+      }
+      .search-box input {
+        border: 0;
+        outline: 0;
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        color: var(--ink);
+        padding: 7px;
+      }
+      .search-box button {
+        border: 0;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 11px;
+        padding: 9px 16px;
+        font-weight: 700;
+      }
+      .stats-row {
+        display: flex;
+        gap: 28px;
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .stat strong {
+        display: block;
+        color: var(--blue);
+        font-size: 1.18rem;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 23px;
+      }
+      .section-head h2,
+      .page-heading h1 {
+        margin: 0;
+        color: var(--blue-deep);
+        font-size: clamp(1.6rem, 3vw, 2.25rem);
+        line-height: 1.4;
+      }
+      .dark .section-head h2,
+      .dark .page-heading h1 {
+        color: #e6f2ff;
+      }
+      .section-head p {
+        margin: 5px 0 0;
+        color: var(--muted);
+      }
+      .text-link {
+        color: var(--blue);
+        font-weight: 700;
+        background: transparent;
+        border: 0;
+        padding: 8px;
+      }
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+      .category-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        transition: 0.25s;
+        cursor: pointer;
+        text-align: right;
+        color: var(--ink);
+      }
+      .category-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow);
+        border-color: #b7d7f8;
+      }
+      .category-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
+        background: var(--sky);
+        display: grid;
+        place-items: center;
+        color: var(--blue);
+        font-size: 1.3rem;
+        flex-shrink: 0;
+      }
+      .category-card strong {
+        display: block;
+      }
+      .category-card small {
+        color: var(--muted);
+      }
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .content-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: 0.25s;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .content-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+      .card-cover {
+        height: 176px;
+        background: linear-gradient(135deg, #d9ecff, #f4f8ff);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        position: relative;
+      }
+      .card-cover img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+      }
+      .cover-placeholder {
+        font-size: 2.2rem;
+        color: var(--blue);
+      }
+      .card-body {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .card-meta {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 0.77rem;
+        margin-bottom: 7px;
+      }
+      .tag {
+        background: var(--sky);
+        color: var(--blue);
+        border-radius: 99px;
+        padding: 2px 10px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .card-body h3 {
+        font-size: 1.08rem;
+        line-height: 1.55;
+        margin: 4px 0 7px;
+      }
+      .card-body p {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin: 0 0 15px;
+      }
+      .card-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: auto;
+        flex-wrap: wrap;
+      }
+      .card-actions .btn {
+        padding: 7px 11px;
+        font-size: 0.8rem;
+        border-radius: 10px;
+      }
+      .card-spacer {
+        flex: 1;
+      }
+      .filters {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 22px 0;
+      }
+      .filters select,
+      .filters input,
+      .form-control {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 10px 13px;
+        outline: 0;
+      }
+      .filters select:focus,
+      .filters input:focus,
+      .form-control:focus {
+        border-color: #79b9f7;
+        box-shadow: 0 0 0 3px rgba(18, 100, 200, 0.1);
+      }
+      .filters input {
+        min-width: 220px;
+      }
+      .page-heading {
+        padding: 38px 0 24px;
+      }
+      .page-heading p {
+        margin: 6px 0;
+        color: var(--muted);
+      }
+      .breadcrumb {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 9px;
+      }
+      .breadcrumb button {
+        border: 0;
+        background: none;
+        color: var(--blue);
+        padding: 0;
+      }
+      .empty-state {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 55px 20px;
+        border: 1px dashed var(--line);
+        border-radius: 18px;
+        color: var(--muted);
+        background: var(--surface);
+      }
+      .empty-state strong {
+        display: block;
+        color: var(--ink);
+        font-size: 1.1rem;
+        margin-bottom: 7px;
+      }
+      .feature-band {
+        background: linear-gradient(120deg, #0b4c9b, #1272d7);
+        color: #fff;
+        padding: 32px;
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .feature-band h2 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      .feature-band p {
+        margin: 5px 0 0;
+        color: #d6eaff;
+      }
+      .feature-band .btn {
+        background: #fff;
+        color: #0c59ac;
+      }
+      /* تخطيط كل قسم */
+      .article-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 250px;
+        gap: 28px;
+      }
+      .article-main {
+        background: var(--surface);
+        padding: clamp(20px, 4vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+      }
+      .article-main h1 {
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        line-height: 1.4;
+        color: var(--blue-deep);
+        margin: 13px 0;
+      }
+      .article-main .lead {
+        font-size: 1.08rem;
+        color: var(--muted);
+      }
+      .article-main img {
+        max-height: 390px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 18px;
+        margin: 14px 0;
+      }
+      .article-content {
+        line-height: 2.15;
+        font-size: 1.03rem;
+      }
+      .article-content h2 {
+        color: var(--blue);
+        margin-top: 30px;
+      }
+      .article-aside {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px;
+        height: max-content;
+        position: sticky;
+        top: 105px;
+      }
+      .article-aside h3 {
+        margin: 0 0 8px;
+      }
+      .article-aside a {
+        display: block;
+        color: var(--muted);
+        padding: 6px 0;
+        font-size: 0.86rem;
+      }
+      .article-aside a:hover {
+        color: var(--blue);
+      }
+      .video-player {
+        background: #07182b;
+        border-radius: 20px;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+        margin: 10px 0 18px;
+      }
+      .video-player iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .program-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .detail {
+        background: var(--sky-2);
+        padding: 12px;
+        border-radius: 12px;
+      }
+      .detail small {
+        display: block;
+        color: var(--muted);
+      }
+      .detail strong {
+        color: var(--blue-deep);
+      }
+      .lesson-list {
+        display: grid;
+        gap: 12px;
+      }
+      .lesson-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: var(--surface);
+        padding: 17px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      .lesson-number {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        background: var(--sky);
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .lesson-row p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.87rem;
+      }
+      .news-line {
+        border-right: 3px solid #64b4ff;
+        padding: 4px 0 19px 18px;
+        margin-right: 8px;
+      }
+      .news-line:last-child {
+        padding-bottom: 0;
+      }
+      .news-line h3 {
+        margin: 0 0 5px;
+      }
+      .news-line p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .rating {
+        color: #e5a52e;
+        letter-spacing: 2px;
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .contact-card,
+      .about-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .form-group.full {
+        grid-column: 1/-1;
+      }
+      .form-group label {
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+      .form-control {
+        width: 100%;
+      }
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+      /* القوائم الجانبية والنوافذ */
+      .drawer-backdrop,
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 24, 48, 0.48);
+        z-index: 60;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+      }
+      .drawer-backdrop.open,
+      .modal-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .drawer {
+        position: fixed;
+        z-index: 61;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: min(340px, 88vw);
+        background: var(--surface);
+        padding: 22px;
+        transform: translateX(105%);
+        transition: transform 0.28s ease;
+        overflow: auto;
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.13);
+      }
+      .drawer.open {
+        transform: translateX(0);
+      }
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .drawer-links {
+        display: grid;
+        gap: 7px;
+      }
+      .drawer-links button {
+        border: 0;
+        background: transparent;
+        text-align: right;
+        color: var(--ink);
+        padding: 11px 13px;
+        border-radius: 12px;
+      }
+      .drawer-links button:hover {
+        background: var(--sky);
+        color: var(--blue);
+      }
+      .drawer-note {
+        background: var(--sky-2);
+        border-radius: 14px;
+        padding: 13px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-top: 18px;
+      }
+      .modal-backdrop {
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        visibility: hidden;
+      }
+      .modal-backdrop.open {
+        visibility: visible;
+      }
+      .modal {
+        background: var(--surface);
+        width: min(720px, 100%);
+        max-height: 90vh;
+        overflow: auto;
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+        transform: translateY(15px) scale(0.98);
+        transition: transform 0.25s;
+      }
+      .modal-backdrop.open .modal {
+        transform: none;
+      }
+      .modal-small {
+        width: min(440px, 100%);
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 17px;
+      }
+      .modal-head h2 {
+        font-size: 1.25rem;
+        margin: 0;
+      }
+      .modal-close {
+        border: 0;
+        background: var(--sky);
+        color: var(--blue);
+        border-radius: 10px;
+        width: 38px;
+        height: 38px;
+      }
+      .toast-region {
+        position: fixed;
+        z-index: 90;
+        left: 20px;
+        bottom: 20px;
+        display: grid;
+        gap: 9px;
+        width: min(350px, calc(100% - 40px));
+      }
+      .toast {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-right: 4px solid var(--blue);
+        border-radius: 13px;
+        padding: 12px 15px;
+        box-shadow: var(--shadow);
+        animation: fade-in 0.2s;
+      }
+      .toast.error {
+        border-right-color: var(--red);
+      }
+      .toast.success {
+        border-right-color: var(--green);
+      }
+      .admin-login-note {
+        color: var(--muted);
+        font-size: 0.82rem;
+        background: var(--sky-2);
+        padding: 12px;
+        border-radius: 12px;
+      }
+      .admin-panel {
+        position: fixed;
+        z-index: 70;
+        inset: 0;
+        background: var(--page);
+        overflow: auto;
+        display: none;
+      }
+      .admin-panel.open {
+        display: block;
+        animation: fade-in 0.2s;
+      }
+      .admin-top {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        padding: 13px 0;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+      }
+      .admin-top-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+      }
+      .admin-layout {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 22px;
+        padding-block: 24px;
+      }
+      .admin-side,
+      .admin-content {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+        height: max-content;
+      }
+      .admin-side button {
+        display: block;
+        width: 100%;
+        text-align: right;
+        background: transparent;
+        border: 0;
+        padding: 10px;
+        border-radius: 10px;
+        color: var(--ink);
+      }
+      .admin-side button:hover,
+      .admin-side button.active {
+        background: var(--sky);
+        color: var(--blue);
+      }
+      .admin-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .admin-kpi {
+        background: var(--sky-2);
+        border-radius: 14px;
+        padding: 15px;
+      }
+      .admin-kpi small {
+        color: var(--muted);
+      }
+      .admin-kpi strong {
+        display: block;
+        font-size: 1.4rem;
+        color: var(--blue);
+      }
+      .admin-items {
+        display: grid;
+        gap: 9px;
+      }
+      .admin-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--line);
+        padding: 10px;
+        border-radius: 12px;
+      }
+      .admin-item img {
+        width: 48px;
+        height: 42px;
+        object-fit: cover;
+        border-radius: 9px;
+      }
+      .admin-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .admin-item-info strong,
+      .admin-item-info small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .admin-item-info small {
+        color: var(--muted);
+      }
+      .admin-item-actions {
+        display: flex;
+        gap: 5px;
+      }
+      .admin-item-actions button {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--blue);
+        border-radius: 8px;
+        padding: 5px 8px;
+      }
+      .upload-note {
+        font-size: 0.82rem;
+        color: var(--muted);
+        background: var(--sky-2);
+        padding: 12px;
+        border-radius: 12px;
+      }
+      .countdown-number {
+        font-size: 4.3rem;
+        font-weight: 800;
+        color: var(--blue);
+        line-height: 1;
+        text-align: center;
+        margin: 15px;
+      }
+      .countdown-track {
+        height: 9px;
+        background: var(--sky);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .countdown-track span {
+        height: 100%;
+        display: block;
+        width: 0;
+        background: linear-gradient(90deg, #70c8ff, var(--blue));
+        transition: width 0.5s linear;
+      }
+      .download-status {
+        text-align: center;
+        color: var(--muted);
+        margin: 10px;
+      }
+      .favorite-btn {
+        border: 0;
+        background: transparent;
+        color: #7f93aa;
+        font-size: 1.2rem;
+        padding: 5px;
+      }
+      .favorite-btn.saved {
+        color: #e45b6b;
+      }
+      .site-footer {
+        background: #082f61;
+        color: #e4f1ff;
+        padding: 48px 0 20px;
+        margin-top: 45px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 28px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .footer-brand img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .site-footer p {
+        color: #bfd4ea;
+        font-size: 0.86rem;
+      }
+      .site-footer h3 {
+        font-size: 1rem;
+        margin: 5px 0 12px;
+        color: #fff;
+      }
+      .footer-links {
+        display: grid;
+        gap: 7px;
+        color: #c5d9ec;
+        font-size: 0.86rem;
+      }
+      .footer-links button {
+        border: 0;
+        background: transparent;
+        text-align: right;
+        color: inherit;
+        padding: 0;
+      }
+      .footer-links a:hover,
+      .footer-links button:hover {
+        color: #fff;
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        margin-top: 30px;
+        padding-top: 16px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: #b8cee3;
+        font-size: 0.8rem;
+      }
+      .to-top {
+        position: fixed;
+        bottom: 22px;
+        right: 22px;
+        z-index: 25;
+        width: 43px;
+        height: 43px;
+        border: 0;
+        border-radius: 14px;
+        background: var(--blue);
+        color: #fff;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(8px);
+        transition: 0.2s;
+      }
+      .to-top.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+      }
+      .search-suggestions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .search-suggestions button {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--muted);
+        border-radius: 99px;
+        padding: 4px 10px;
+        font-size: 0.78rem;
+      }
+      .no-results {
+        padding: 30px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .pagination {
+        display: flex;
+        gap: 7px;
+        justify-content: center;
+        margin: 27px 0;
+      }
+      .pagination button {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--blue);
+        border-radius: 10px;
+        padding: 7px 12px;
+      }
+      .pagination button.active {
+        background: var(--blue);
+        color: #fff;
+      }
+      .notice {
+        padding: 14px 16px;
+        background: #fff8e6;
+        color: #75591a;
+        border: 1px solid #f0dfb5;
+        border-radius: 13px;
+        font-size: 0.83rem;
+      }
+      .dark .notice {
+        background: #382e17;
+        color: #f0d895;
+        border-color: #5a4720;
+      }
+      .reading-progress {
+        height: 3px;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 80;
+        background: #63baff;
+        width: 0;
+      }
+      .crumb {
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .back-home {
+        border: 0;
+        color: var(--blue);
+        background: none;
+        padding: 0;
+        font-weight: 700;
+      }
+      .mobile-subnav {
+        display: none;
+      }
+      @media (max-width: 1100px) {
+        .main-nav {
+          gap: 0;
+        }
+        .nav-link {
+          padding-inline: 7px;
+          font-size: 0.78rem;
+        }
+        .header-inner {
+          gap: 12px;
+        }
+        .brand-name {
+          font-size: 1rem;
+        }
+        .category-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 840px) {
+        .main-nav {
+          display: none;
+        }
+        .mobile-toggle {
+          display: grid;
+        }
+        .header-inner {
+          justify-content: space-between;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr 0.7fr;
+          gap: 15px;
+        }
+        .hero-art {
+          min-height: 250px;
+        }
+        .hero-logo {
+          width: min(240px, 90%);
+        }
+        .hero-orbit {
+          width: 250px;
+          height: 170px;
+        }
+        .content-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .article-layout {
+          grid-template-columns: 1fr;
+        }
+        .article-aside {
+          position: static;
+          order: -1;
+        }
+        .admin-layout {
+          grid-template-columns: 1fr;
+        }
+        .admin-side {
+          display: flex;
+          gap: 5px;
+          overflow: auto;
+        }
+        .admin-side button {
+          white-space: nowrap;
+          width: auto;
+        }
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .container {
+          width: min(100% - 28px, 1180px);
+        }
+        .header-inner {
+          min-height: 66px;
+        }
+        .brand img {
+          width: 42px;
+          height: 42px;
+        }
+        .brand-sub {
+          display: none;
+        }
+        .header-actions {
+          gap: 5px;
+        }
+        .icon-btn {
+          width: 37px;
+          height: 37px;
+        }
+        .hero {
+          padding: 38px 0;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-art {
+          grid-row: 1;
+          min-height: 205px;
+        }
+        .hero-logo {
+          width: 185px;
+        }
+        .hero-orbit {
+          width: 220px;
+          height: 140px;
+        }
+        .hero h1 {
+          font-size: 2.15rem;
+          margin: 12px 0;
+        }
+        .hero-copy {
+          font-size: 0.96rem;
+        }
+        .stats-row {
+          gap: 15px;
+        }
+        .section-pad {
+          padding: 37px 0;
+        }
+        .section-head {
+          align-items: start;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .category-grid {
+          gap: 9px;
+        }
+        .category-card {
+          padding: 13px;
+          gap: 10px;
+        }
+        .category-icon {
+          width: 40px;
+          height: 40px;
+        }
+        .category-card strong {
+          font-size: 0.87rem;
+        }
+        .category-card small {
+          font-size: 0.72rem;
+        }
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-cover {
+          height: 190px;
+        }
+        .page-heading {
+          padding: 27px 0 15px;
+        }
+        .filters {
+          align-items: stretch;
+        }
+        .filters select,
+        .filters input {
+          width: 100%;
+          min-width: 0;
+        }
+        .feature-band {
+          padding: 22px;
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .program-details {
+          grid-template-columns: 1fr 1fr;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-group.full {
+          grid-column: auto;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .footer-brand {
+          grid-column: 1/-1;
+        }
+        .footer-bottom {
+          flex-direction: column;
+        }
+        .admin-cards {
+          grid-template-columns: 1fr 1fr;
+        }
+        .admin-top-inner {
+          align-items: flex-start;
+        }
+        .admin-item {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+        .admin-item-actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
+        .modal {
+          padding: 18px;
+        }
+        .upload-mini {
+          width: 32px;
+          height: 32px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+    <div class="topline"></div>
+    <div class="reading-progress" id="readingProgress"></div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <button
+          class="icon-btn mobile-toggle"
+          id="openDrawer"
+          aria-label="فتح القائمة"
+        >
+          ☰
+        </button>
+        <a class="brand" href="#home" aria-label="مدونة المبرمج - الرئيسية"
+          ><img
+            src="https://i.postimg.cc/htt8nRPN/3364b8d3-a08a-4ed3-8f1f-7b0df185c452.png"
+            alt="شعار مدونة المبرمج"
+          /><span
+            ><span class="brand-name">مدونة المبرمج</span
+            ><span class="brand-sub">تعلم · طوّر · اكتشف</span></span
+          ></a
+        >
+        <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي"></nav>
+        <div class="header-actions">
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            title="تبديل المظهر"
+            aria-label="تبديل المظهر"
+          >
+            ◐</button
+          ><button
+            class="icon-btn"
+            id="headerSearch"
+            title="البحث"
+            aria-label="البحث"
+          >
+            ⌕</button
+          ><button
+            class="upload-mini"
+            id="openLogin"
+            title="دخول الإدارة"
+            aria-label="دخول الإدارة"
+          >
+            ↑
+          </button>
+        </div>
+      </div>
+      <div class="page-progress"><span id="pageProgress"></span></div>
+    </header>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="drawer" aria-label="القائمة الجانبية">
+      <div class="drawer-head">
+        <strong>استكشف المدونة</strong
+        ><button
+          class="modal-close"
+          id="closeDrawer"
+          aria-label="إغلاق القائمة"
+        >
+          ×
+        </button>
+      </div>
+      <div class="drawer-links" id="drawerLinks"></div>
+      <div class="drawer-note">
+        محتوى عربي يساعدك على بناء مهاراتك التقنية خطوةً خطوة.
+      </div>
+    </aside>
+    <main id="main">
+      <section class="view active" id="view-home" data-view="home">
+        <div class="hero">
+          <div class="container hero-grid">
+            <div>
+              <span class="eyebrow">مساحتك العربية للتقنية</span>
+              <h1>تعلّم البرمجة،<br /><em>وابنِ شيئاً مميزاً.</em></h1>
+              <p class="hero-copy">
+                مقالات عملية، شروحات واضحة، أدوات منتقاة وأفكار تساعدك على
+                مواصلة رحلتك في عالم البرمجة وتطوير الويب.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-go="articles">
+                  ابدأ القراءة <span>←</span></button
+                ><button class="btn btn-secondary" data-go="lessons">
+                  اكتشف الدروس
+                </button>
+              </div>
+              <div class="search-box">
+                <span aria-hidden="true">⌕</span
+                ><input
+                  id="globalSearch"
+                  type="search"
+                  placeholder="ابحث عن مقال أو درس أو برنامج..."
+                  aria-label="ابحث في المدونة"
+                /><button id="searchButton">ابحث</button>
+              </div>
+              <div class="search-suggestions">
+                <button data-query="جافاسكريبت">جافاسكريبت</button
+                ><button data-query="تصميم الويب">تصميم الويب</button
+                ><button data-query="أدوات المطورين">أدوات المطورين</button>
+              </div>
+              <div class="stats-row">
+                <div class="stat">
+                  <strong id="statArticles">٠</strong>مقالاً ودليلاً
+                </div>
+                <div class="stat"><strong id="statVideos">٠</strong>فيديو</div>
+                <div class="stat">
+                  <strong id="statPrograms">٠</strong>أداة وبرنامج
+                </div>
+              </div>
+            </div>
+            <div class="hero-art">
+              <div class="hero-orbit"></div>
+              <img
+                class="hero-logo"
+                src="https://i.postimg.cc/htt8nRPN/3364b8d3-a08a-4ed3-8f1f-7b0df185c452.png"
+                alt="مدونة المبرمج: تعلم البرمجة وتطوير الويب"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="container section-pad">
+          <div class="section-head">
+            <div>
+              <h2>تصفّح حسب اهتمامك</h2>
+              <p>اختر مسارك، وستجد محتوى مرتباً يساعدك على التقدم.</p>
+            </div>
+            <button class="text-link" data-go="articles">
+              عرض كل المحتوى ←
+            </button>
+          </div>
+          <div class="category-grid" id="homeCategories"></div>
+        </div>
+        <div class="container section-pad" style="padding-top: 0">
+          <div class="section-head">
+            <div>
+              <h2>أحدث المقالات</h2>
+              <p>أفكار عملية وشروحات من مجتمع المطورين.</p>
+            </div>
+            <button class="text-link" data-go="articles">كل المقالات ←</button>
+          </div>
+          <div class="content-grid" id="homeArticles"></div>
+        </div>
+        <div class="container section-pad" style="padding-top: 0">
+          <div class="feature-band">
+            <div>
+              <h2>خطوتك التالية تبدأ من هنا</h2>
+              <p>اختر درساً قصيراً وابدأ التطبيق اليوم.</p>
+            </div>
+            <button class="btn" data-go="lessons">استكشف الشروحات ←</button>
+          </div>
+        </div>
+        <div class="container section-pad">
+          <div class="section-head">
+            <div>
+              <h2>محتوى يستحق المشاهدة</h2>
+              <p>فيديوهات وأدوات مختارة لتجربتها.</p>
+            </div>
+            <button class="text-link" data-go="videos">
+              اكتشف الفيديوهات ←
+            </button>
+          </div>
+          <div class="content-grid" id="homeVideos"></div>
+        </div>
+      </section>
+      <section class="view" id="view-articles" data-view="articles">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / المقالات
+            </div>
+            <h1>مكتبة المقالات</h1>
+            <p>اقرأ، تعلّم، واحفظ ما تريد العودة إليه.</p>
+          </div>
+          <div class="filters">
+            <input
+              id="articleSearch"
+              type="search"
+              placeholder="ابحث في المقالات..."
+            /><select id="articleCategory">
+              <option value="all">كل التصنيفات</option></select
+            ><select id="articleSort">
+              <option value="newest">الأحدث أولاً</option>
+              <option value="oldest">الأقدم أولاً</option>
+            </select>
+          </div>
+          <div class="content-grid" id="articleGrid"></div>
+          <div class="pagination" id="articlePagination"></div>
+        </div>
+      </section>
+      <section class="view" id="view-videos" data-view="videos">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / الفيديوهات
+            </div>
+            <h1>الفيديوهات</h1>
+            <p>شروحات مرئية وقوائم تشغيل لمتابعة التعلم.</p>
+          </div>
+          <div class="filters">
+            <input
+              id="videoSearch"
+              type="search"
+              placeholder="ابحث في الفيديوهات..."
+            /><select id="videoCategory">
+              <option value="all">كل القوائم والتصنيفات</option>
+            </select>
+          </div>
+          <div class="content-grid" id="videoGrid"></div>
+        </div>
+      </section>
+      <section class="view" id="view-programs" data-view="programs">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / البرامج والتطبيقات
+            </div>
+            <h1>البرامج والتطبيقات</h1>
+            <p>أدوات منتقاة مع بيانات واضحة وروابط المصدر.</p>
+          </div>
+          <div class="notice">
+            قبل التنزيل، تحقق دائماً من مصدر الملف ومتطلبات النظام. الموقع
+            التجريبي لا يستضيف الملفات ولا يضمن سلامة روابط الطرف الثالث.
+          </div>
+          <div class="filters">
+            <input
+              id="programSearch"
+              type="search"
+              placeholder="ابحث عن برنامج..."
+            /><select id="programCategory">
+              <option value="all">كل التصنيفات</option></select
+            ><select id="programSort">
+              <option value="newest">الأحدث أولاً</option>
+              <option value="name">الاسم أبجدياً</option>
+            </select>
+          </div>
+          <div class="content-grid" id="programGrid"></div>
+        </div>
+      </section>
+      <section class="view" id="view-lessons" data-view="lessons">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / الشروحات والدروس
+            </div>
+            <h1>الشروحات والدروس</h1>
+            <p>مسارات قصيرة ومنظمة لتتعلم بالممارسة.</p>
+          </div>
+          <div class="lesson-list" id="lessonList"></div>
+        </div>
+      </section>
+      <section class="view" id="view-news" data-view="news">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / الأخبار والتحديثات
+            </div>
+            <h1>الأخبار والتحديثات</h1>
+            <p>آخر المستجدات التقنية من مصادرها الرسمية.</p>
+          </div>
+          <div id="newsList"></div>
+          <div class="notice" style="margin-top: 22px">
+            ملاحظة: المحتوى الإخباري المعروض هنا أمثلة تحريرية محلية، وليس موجز
+            أخبار حيّاً.
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-reviews" data-view="reviews">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / المراجعات والتقييمات
+            </div>
+            <h1>المراجعات والتقييمات</h1>
+            <p>قراءة متوازنة للأدوات والمنصات قبل اختيارها.</p>
+          </div>
+          <div class="content-grid" id="reviewGrid"></div>
+        </div>
+      </section>
+      <section class="view" id="view-about" data-view="about">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / من نحن واتصل بنا
+            </div>
+            <h1>من نحن</h1>
+            <p>وجهتك العربية لتعلم البرمجة وتطوير الويب.</p>
+          </div>
+          <div class="contact-grid">
+            <article class="about-card">
+              <div class="brand">
+                <img
+                  src="https://i.postimg.cc/htt8nRPN/3364b8d3-a08a-4ed3-8f1f-7b0df185c452.png"
+                  alt="شعار مدونة المبرمج"
+                /><strong class="brand-name">مدونة المبرمج</strong>
+              </div>
+              <h2>التقنية تصبح أبسط بالمشاركة</h2>
+              <p>
+                مدونة عربية تجريبية تجمع المقالات والدروس والأدوات في مكان واحد.
+                هدفنا تقديم محتوى عملي واضح، يساعد المتعلم على الانتقال من
+                الفضول إلى بناء المشاريع.
+              </p>
+              <p>
+                هذا القالب يعمل بالكامل في المتصفح، ويمكن تطويره وربطه بخادم
+                لإدارة الحسابات والملفات والنشر العام.
+              </p>
+              <button class="btn btn-primary" data-go="articles">
+                اكتشف المحتوى
+              </button>
+            </article>
+            <form class="contact-card" id="contactForm">
+              <h2>أرسل لنا رسالة</h2>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="contactName">الاسم</label
+                  ><input
+                    class="form-control"
+                    id="contactName"
+                    required
+                    maxlength="80"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">البريد الإلكتروني</label
+                  ><input
+                    class="form-control"
+                    id="contactEmail"
+                    type="email"
+                    required
+                  />
+                </div>
+                <div class="form-group full">
+                  <label for="contactMessage">رسالتك</label
+                  ><textarea
+                    class="form-control"
+                    id="contactMessage"
+                    required
+                    maxlength="1500"
+                  ></textarea>
+                </div>
+                <div class="form-group full">
+                  <button class="btn btn-primary" type="submit">
+                    حفظ الرسالة على هذا الجهاز</button
+                  ><small style="color: var(--muted)"
+                    >للتجربة فقط؛ لا تُرسل الرسالة إلى خادم.</small
+                  >
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-search" data-view="search">
+        <div class="container">
+          <div class="page-heading">
+            <div class="breadcrumb">
+              <button data-go="home">الرئيسية</button> / البحث
+            </div>
+            <h1>نتائج البحث</h1>
+            <p id="searchSummary"></p>
+          </div>
+          <div class="filters">
+            <input
+              id="resultsSearch"
+              type="search"
+              placeholder="اكتب كلمة للبحث..."
+            />
+          </div>
+          <div class="content-grid" id="searchGrid"></div>
+        </div>
+      </section>
+      <section class="view" id="view-not-found" data-view="not-found">
+        <div class="container section-pad">
+          <div class="empty-state">
+            <strong>عذراً، لم نعثر على هذه الصفحة</strong>
+            <p>قد يكون الرابط غير صحيح أو أن المحتوى لم يعد متاحاً.</p>
+            <button class="btn btn-primary" data-go="home">
+              العودة إلى الرئيسية
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-article-detail" data-view="article-detail">
+        <div class="container section-pad" id="articleDetail"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <img
+                src="https://i.postimg.cc/htt8nRPN/3364b8d3-a08a-4ed3-8f1f-7b0df185c452.png"
+                alt="شعار المدونة"
+              /><strong>مدونة المبرمج</strong>
+            </div>
+            <p>
+              تعلم · طوّر · اكتشف. محتوى عربي يقرّب التقنية إلى كل شغوف بالتعلم
+              والبناء.
+            </p>
+            <button class="btn btn-secondary" data-go="about">
+              تواصل معنا
+            </button>
+          </div>
+          <div>
+            <h3>استكشف</h3>
+            <div class="footer-links" id="footerSections"></div>
+          </div>
+          <div>
+            <h3>روابط سريعة</h3>
+            <div class="footer-links">
+              <button data-go="home">الصفحة الرئيسية</button
+              ><button data-go="articles">أحدث المقالات</button
+              ><button data-go="programs">البرامج والتطبيقات</button
+              ><button data-go="about">من نحن واتصل بنا</button
+              ><button id="footerFavorites">المقالات المحفوظة</button>
+            </div>
+          </div>
+          <div>
+            <h3>عن التجربة</h3>
+            <p>
+              نسخة تجريبية مستقلة؛ تحفظ الإضافات على جهازك فقط ولا تنشرها للزوار
+              الآخرين.
+            </p>
+            <div class="footer-links">
+              <a href="#home">سياسة الاستخدام التجريبية</a
+              ><a href="#home">الخصوصية المحلية</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© <span id="currentYear"></span> مدونة المبرمج. جميع الحقوق
+            محفوظة.</span
+          ><button class="back-home" style="color: #d6eaff" data-top>
+            العودة إلى الأعلى ↑
+          </button>
+        </div>
+      </div>
+    </footer>
+    <button class="to-top" id="toTop" aria-label="العودة إلى الأعلى">↑</button>
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <div
+      class="modal-backdrop"
+      id="loginModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="loginTitle"
+    >
+      <div class="modal modal-small">
+        <div class="modal-head">
+          <h2 id="loginTitle">دخول لوحة الإدارة</h2>
+          <button
+            class="modal-close"
+            data-close="loginModal"
+            aria-label="إغلاق"
+          >
+            ×
+          </button>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="adminPassword">كلمة المرور التجريبية</label
+            ><input
+              class="form-control"
+              type="password"
+              id="adminPassword"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <p class="admin-login-note">
+            هذه كلمة مرور تجريبية ظاهرة داخل مصدر الصفحة وليست حماية حقيقية. لا
+            تستخدمها لحماية بيانات حساسة.
+          </p>
+          <button class="btn btn-primary" type="submit">دخول</button>
+        </form>
+      </div>
+    </div>
+    <div
+      class="modal-backdrop"
+      id="genericModal"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal" id="genericModalBox">
+        <div class="modal-head">
+          <h2 id="genericModalTitle"></h2>
+          <button
+            class="modal-close"
+            data-close="genericModal"
+            aria-label="إغلاق"
+          >
+            ×
+          </button>
+        </div>
+        <div id="genericModalBody"></div>
+      </div>
+    </div>
+    <div class="admin-panel" id="adminPanel" aria-label="لوحة الإدارة">
+      <div class="admin-top">
+        <div class="container admin-top-inner">
+          <div>
+            <strong>لوحة إدارة مدونة المبرمج</strong
+            ><small style="display: block; color: var(--muted)"
+              >إدارة محلية لهذا المتصفح</small
+            >
+          </div>
+          <div>
+            <button class="btn btn-secondary" id="adminLogout">
+              تسجيل الخروج</button
+            ><button class="btn btn-quiet" id="adminClose">إغلاق</button>
+          </div>
+        </div>
+      </div>
+      <div class="container admin-layout">
+        <aside class="admin-side">
+          <button class="active" data-admin-tab="dashboard">نظرة عامة</button
+          ><button data-admin-tab="content">إدارة المحتوى</button
+          ><button data-admin-tab="editor">إضافة محتوى</button
+          ><button data-admin-tab="storage">الملفات والتخزين</button>
+        </aside>
+        <section class="admin-content" id="adminContent"></section>
+      </div>
+    </div>
+    <script>
+      "use strict";
+      /* بيانات الواجهة: الأقسام الثمانية */
+      const sections = [
+        { id: "home", label: "الرئيسية", icon: "⌂" },
+        { id: "articles", label: "المقالات", icon: "▤" },
+        { id: "videos", label: "الفيديوهات", icon: "▷" },
+        { id: "programs", label: "البرامج والتطبيقات", icon: "▦" },
+        { id: "lessons", label: "الشروحات والدروس", icon: "◉" },
+        { id: "news", label: "الأخبار والتحديثات", icon: "◈" },
+        { id: "reviews", label: "المراجعات والتقييمات", icon: "★" },
+        { id: "about", label: "من نحن واتصل بنا", icon: "✉" },
+      ];
+      const categories = {
+        articles: [
+          "تطوير الويب",
+          "جافاسكريبت",
+          "تصميم الواجهات",
+          "أدوات المطورين",
+          "أساسيات البرمجة",
+        ],
+        videos: ["قائمة تعلم الويب", "جافاسكريبت عملي", "لقاءات المطورين"],
+        programs: [
+          "برامج الكمبيوتر",
+          "تطبيقات أندرويد",
+          "أدوات الإنترنت",
+          "برامج التصميم",
+          "برامج المونتاج",
+          "برامج الإنتاجية",
+          "أدوات المطورين",
+        ],
+      };
+      const initialItems = [
+        {
+          id: "a1",
+          type: "articles",
+          title: "خريطة طريق عملية لتعلم تطوير الويب في 2025",
+          description:
+            "مسار واضح يبدأ من أساسيات HTML وCSS وصولاً إلى بناء مشاريع حقيقية ونشرها.",
+          body: "تعلم تطوير الويب رحلة ممتعة تصبح أسهل عندما تقسمها إلى خطوات صغيرة. ابدأ بفهم بنية صفحات الويب باستخدام HTML، ثم انتقل إلى CSS لتنسيقها، وبعدها أضف التفاعل مع JavaScript.\n\n## ابدأ بالأساسيات\nلا تتعجل إلى الأطر البرمجية قبل فهم المتصفح وDOM وطلبات الشبكة. خصص وقتاً للتطبيق وبناء صفحات صغيرة من الصفر.\n\n## ابنِ مشاريع عملية\nأنشئ صفحة شخصية، ثم قائمة مهام، ثم مشروعاً يستخدم واجهة API. احتفظ بملاحظاتك وارفع أعمالك إلى مستودع يمكن مشاركته.\n\n## استمر في التعلم\nالتقنيات تتغير، لكن مهارات حل المشكلات وقراءة التوثيق والتجربة تظل أساساً قوياً.",
+          category: "تطوير الويب",
+          date: "2025-11-12",
+          author: "فريق التحرير",
+          image: "",
+          featured: true,
+        },
+        {
+          id: "a2",
+          type: "articles",
+          title: "أهم مفاهيم JavaScript التي يحتاجها كل مبتدئ",
+          description:
+            "من المتغيرات والدوال إلى المصفوفات والأحداث: مراجعة مبسطة للمفاهيم الأساسية.",
+          body: "تمنحك JavaScript القدرة على تحويل صفحة ثابتة إلى تجربة تفاعلية. ابدأ بالمتغيرات وأنواع البيانات، ثم تعرّف إلى الشروط والحلقات والدوال.\n\n## تعامل مع البيانات\nالمصفوفات والكائنات تساعدك على تنظيم المعلومات. تدرب على map وfilter وfind، وافهم كيفية تحديث حالة الواجهة عند تغير البيانات.\n\n## جرّب بنفسك\nاكتب أمثلة قصيرة في وحدة التحكم، ثم اجمعها في تطبيق صغير يعمل في المتصفح.",
+          category: "جافاسكريبت",
+          date: "2025-10-29",
+          author: "عبدالرحمن",
+          image: "",
+          featured: false,
+        },
+        {
+          id: "a3",
+          type: "articles",
+          title: "مبادئ تصميم واجهة ويب عربية مريحة",
+          description:
+            "كيف نوازن المساحات والطباعة والتباين لبناء واجهات RTL سهلة الاستخدام.",
+          body: "تصميم واجهة عربية يبدأ من فهم اتجاه القراءة. حافظ على محاذاة متسقة ومساحات مريحة، واختر خطاً واضحاً وأحجاماً هرمية للعناوين والنصوص.\n\n## اختبر على الهاتف\nصمم للمقاسات الصغيرة أولاً، واجعل عناصر التفاعل سهلة اللمس. التباين الجيد والحركة الهادئة يحسنان التجربة للجميع.",
+          category: "تصميم الواجهات",
+          date: "2025-10-10",
+          author: "فريق التحرير",
+          image: "",
+          featured: true,
+        },
+        {
+          id: "a4",
+          type: "articles",
+          title: "أدوات مجانية ترفع إنتاجية المطور",
+          description:
+            "مجموعة أدوات للكتابة والاختبار وتنظيم العمل، مع طريقة اختيار ما يناسبك.",
+          body: "الأداة الجيدة توفر وقتاً من دون أن تعقد سير العمل. ابدأ بأدوات المتصفح المدمجة، ثم أضف محرراً يناسب أسلوبك ونظاماً لإدارة الإصدارات.",
+          category: "أدوات المطورين",
+          date: "2025-09-25",
+          author: "فريق التحرير",
+          image: "",
+          featured: false,
+        },
+        {
+          id: "v1",
+          type: "videos",
+          title: "بناء أول صفحة HTML خطوة بخطوة",
+          description:
+            "تعرّف إلى هيكل الصفحة والعناوين والروابط والصور في هذا الدرس التمهيدي.",
+          category: "قائمة تعلم الويب",
+          date: "2025-11-03",
+          author: "مدونة المبرمج",
+          videoUrl: "https://www.youtube.com/watch?v=UB1O30fR-EE",
+          image: "",
+          playlist: "أساسيات الويب",
+        },
+        {
+          id: "v2",
+          type: "videos",
+          title: "مقدمة عملية إلى CSS Grid",
+          description: "أنشئ تخطيطاً مرناً ومتجاوباً باستخدام شبكة CSS.",
+          category: "قائمة تعلم الويب",
+          date: "2025-10-18",
+          author: "مدونة المبرمج",
+          videoUrl: "https://www.youtube.com/watch?v=9zBsdzdE4sM",
+          image: "",
+          playlist: "تصميم الواجهات",
+        },
+        {
+          id: "v3",
+          type: "videos",
+          title: "التعامل مع الأحداث في JavaScript",
+          description:
+            "أمثلة مبسطة على أحداث النقر والإدخال وتحديث عناصر الصفحة.",
+          category: "جافاسكريبت عملي",
+          date: "2025-09-16",
+          author: "مدونة المبرمج",
+          videoUrl: "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+          image: "",
+          playlist: "جافاسكريبت",
+        },
+        {
+          id: "p1",
+          type: "programs",
+          title: "Visual Studio Code",
+          description:
+            "محرر شيفرات مرن يدعم إضافات كثيرة ويعمل على أنظمة متعددة.",
+          category: "أدوات المطورين",
+          date: "2025-11-05",
+          version: "1.95+",
+          size: "يختلف حسب النظام",
+          os: "Windows · macOS · Linux",
+          downloadUrl: "https://code.visualstudio.com/Download",
+          image: "",
+          details:
+            "محرر مجاني من Microsoft. نزّل النسخة المناسبة لنظامك من الموقع الرسمي، وراجع شروط الترخيص والتحديثات.",
+          featured: true,
+        },
+        {
+          id: "p2",
+          type: "programs",
+          title: "Mozilla Firefox Developer Edition",
+          description: "متصفح موجه للمطورين مع أدوات فحص وتصحيح مدمجة.",
+          category: "أدوات الإنترنت",
+          date: "2025-10-15",
+          version: "الإصدار المستقر الحالي",
+          size: "يختلف حسب النظام",
+          os: "Windows · macOS · Linux",
+          downloadUrl: "https://www.mozilla.org/firefox/developer/",
+          image: "",
+          details:
+            "نسخة تطويرية من متصفح Firefox تتضمن أدوات مطور وميزات تجريبية. تحقق من تفاصيل النسخة في الموقع الرسمي.",
+        },
+        {
+          id: "p3",
+          type: "programs",
+          title: "GIMP",
+          description: "أداة مفتوحة المصدر لتحرير الصور والرسوم الرقمية.",
+          category: "برامج التصميم",
+          date: "2025-09-21",
+          version: "3.x",
+          size: "حسب حزمة النظام",
+          os: "Windows · macOS · Linux",
+          downloadUrl: "https://www.gimp.org/downloads/",
+          image: "",
+          details:
+            "محرر صور مجاني ومفتوح المصدر. استخدم صفحة التنزيل الرسمية للتحقق من الإصدارات المتاحة.",
+        },
+        {
+          id: "r1",
+          type: "reviews",
+          title: "مراجعة محرر Visual Studio Code للمبتدئين",
+          description:
+            "ما الذي يجعله خياراً شائعاً؟ نظرة على المزايا والإضافات وما ينبغي معرفته.",
+          category: "محررات الشيفرة",
+          date: "2025-10-22",
+          rating: 5,
+          body: "يتميز VS Code بخفة نسبية ووفرة الإضافات والتكامل الجيد مع Git. قد يحتاج المبتدئ إلى وقت لاختيار الإضافات الملائمة، لذلك ابدأ بالحد الأدنى ثم أضف ما تحتاجه.",
+        },
+        {
+          id: "r2",
+          type: "reviews",
+          title: "هل يناسبك Firefox Developer Edition؟",
+          description:
+            "تقييم سريع لأدوات التطوير والتوافق وتجربة الاستخدام اليومية.",
+          category: "متصفحات",
+          date: "2025-09-30",
+          rating: 4,
+          body: "يوفر المتصفح أدوات تطوير قوية وميزات إضافية، لكنه ليس بديلاً عن اختبار المواقع على أكثر من متصفح. راجع قناة الإصدار قبل اعتماده في بيئة العمل.",
+        },
+        {
+          id: "n1",
+          type: "news",
+          title: "تحديثات مستمرة لأدوات الويب الحديثة",
+          description:
+            "تابع سجلات التغيير الرسمية للمتصفحات وأدوات البناء التي تستخدمها.",
+          category: "تطوير الويب",
+          date: "2025-11-08",
+          source: "مدونة المبرمج",
+          body: "تنبيه تحريري: هذه بطاقة إرشادية وليست خبراً عاجلاً. للحصول على تفاصيل دقيقة، راجع المواقع الرسمية وسجلات الإصدارات الخاصة بالأدوات التي تستخدمها.",
+        },
+        {
+          id: "n2",
+          type: "news",
+          title: "معايير الويب وإمكانية الوصول",
+          description:
+            "تذكير بأهمية اختبار التباين والتنقل بلوحة المفاتيح ودلالات HTML.",
+          category: "إمكانية الوصول",
+          date: "2025-10-05",
+          source: "مدونة المبرمج",
+          body: "تساعد مراجعة إمكانية الوصول على جعل المنتج أكثر شمولاً. ابدأ بالتنقل باستخدام لوحة المفاتيح، والنصوص البديلة، وبنية العناوين المنطقية.",
+        },
+      ];
+      const lessons = [
+        {
+          title: "المسار الأول: أساسيات HTML",
+          description: "تعرف إلى العناصر الدلالية، الروابط، الصور والنماذج.",
+          duration: "٤ دروس",
+          level: "مبتدئ",
+          icon: "▤",
+          target: "articles",
+        },
+        {
+          title: "المسار الثاني: تنسيق CSS متجاوب",
+          description: "الألوان، التخطيط، Flexbox، Grid واستعلامات الوسائط.",
+          duration: "٦ دروس",
+          level: "مبتدئ",
+          icon: "◈",
+          target: "articles",
+        },
+        {
+          title: "المسار الثالث: JavaScript للواجهات",
+          description: "المتغيرات والدوال والأحداث والتعامل مع DOM.",
+          duration: "٨ دروس",
+          level: "متوسط",
+          icon: "⌘",
+          target: "articles",
+        },
+        {
+          title: "المسار الرابع: إطلاق مشروعك",
+          description: "نظم ملفات المشروع، اختبره، ثم انشره بالطريقة المناسبة.",
+          duration: "٣ دروس",
+          level: "متوسط",
+          icon: "↗",
+          target: "programs",
+        },
+      ];
+      const arabicDigits = new Intl.NumberFormat("ar");
+      const STORAGE_KEY = "bloggerDemoContent_v1";
+      const FAV_KEY = "bloggerDemoFavorites_v1";
+      let items = loadItems();
+      let favorites = loadFavorites();
+      let currentView = "home";
+      let activeDownload = null;
+      let articlePage = 1;
+      const PAGE_SIZE = 6;
+      let editingId = null;
+      function loadItems() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : structuredClone(initialItems);
+        } catch (e) {
+          return structuredClone(initialItems);
+        }
+      }
+      function loadFavorites() {
+        try {
+          return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+      function persistItems() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          return true;
+        } catch (e) {
+          toast("تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.", "error");
+          return false;
+        }
+      }
+      function persistFavorites() {
+        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      }
+      function escapeHtml(value = "") {
+        return String(value).replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      }
+      function formatDate(date) {
+        if (!date) return "غير محدد";
+        try {
+          return new Intl.DateTimeFormat("ar", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          }).format(new Date(date + "T12:00:00"));
+        } catch (e) {
+          return escapeHtml(date);
+        }
+      }
+      function navMarkup() {
+        return sections
+          .map(
+            (s) =>
+              `<button class="nav-link" data-go="${s.id}">${s.label}</button>`,
+          )
+          .join("");
+      }
+      function setupNavigation() {
+        document.getElementById("mainNav").innerHTML = navMarkup();
+        document.getElementById("drawerLinks").innerHTML = sections
+          .map(
+            (s) => `<button data-go="${s.id}">${s.icon}　${s.label}</button>`,
+          )
+          .join("");
+        document.getElementById("footerSections").innerHTML = sections
+          .map((s) => `<button data-go="${s.id}">${s.label}</button>`)
+          .join("");
+      }
+      function navigate(view, opts = {}) {
+        const valid = [
+          "home",
+          "articles",
+          "videos",
+          "programs",
+          "lessons",
+          "news",
+          "reviews",
+          "about",
+          "search",
+          "not-found",
+          "article-detail",
+        ];
+        const target = valid.includes(view) ? view : "not-found";
+        currentView = target;
+        document
+          .querySelectorAll(".view")
+          .forEach((el) =>
+            el.classList.toggle("active", el.dataset.view === target),
+          );
+        document
+          .querySelectorAll(".nav-link")
+          .forEach((el) =>
+            el.classList.toggle("active", el.dataset.go === target),
+          );
+        closeDrawer();
+        if (target === "articles") renderArticles();
+        if (target === "videos") renderVideos();
+        if (target === "programs") renderPrograms();
+        if (target === "lessons") renderLessons();
+        if (target === "news") renderNews();
+        if (target === "reviews") renderReviews();
+        if (target === "home") renderHome();
+        if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+        if (location.hash !== `#${target}`)
+          history.replaceState({ view: target }, "", `#${target}`);
+      }
+      function toast(message, type = "info") {
+        const node = document.createElement("div");
+        node.className = `toast ${type}`;
+        node.textContent = message;
+        document.getElementById("toastRegion").append(node);
+        setTimeout(() => node.remove(), 3500);
+      }
+      function imageMarkup(item) {
+        if (item.image)
+          return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.remove()">`;
+        const icons = {
+          articles: "▤",
+          videos: "▷",
+          programs: "▦",
+          reviews: "★",
+          news: "◈",
+        };
+        return `<span class="cover-placeholder" aria-hidden="true">${icons[item.type] || "✦"}</span>`;
+      }
+      function favoriteButton(item) {
+        return `<button class="favorite-btn ${favorites.includes(item.id) ? "saved" : ""}" data-favorite="${escapeHtml(item.id)}" title="${favorites.includes(item.id) ? "إزالة من المحفوظات" : "حفظ في المفضلة"}" aria-label="${favorites.includes(item.id) ? "إزالة من المحفوظات" : "حفظ في المفضلة"}">${favorites.includes(item.id) ? "♥" : "♡"}</button>`;
+      }
+      function cardMarkup(item) {
+        const typeLabel =
+          {
+            articles: "مقال",
+            videos: "فيديو",
+            programs: "برنامج",
+            reviews: "مراجعة",
+            news: "خبر",
+          }[item.type] || "محتوى";
+        let action = "";
+        if (item.type === "articles")
+          action = `<button class="btn btn-primary" data-open-article="${escapeHtml(item.id)}">اقرأ المزيد</button>`;
+        else if (item.type === "videos")
+          action = `<button class="btn btn-primary" data-watch-video="${escapeHtml(item.id)}">شاهد الفيديو</button>`;
+        else if (item.type === "programs")
+          action = `<button class="btn btn-primary" data-download="${escapeHtml(item.id)}">تفاصيل وتنزيل</button>`;
+        else
+          action = `<button class="btn btn-secondary" data-open-item="${escapeHtml(item.id)}">التفاصيل</button>`;
+        return `<article class="content-card"><div class="card-cover">${imageMarkup(item)}</div><div class="card-body"><div class="card-meta"><span class="tag">${escapeHtml(item.category || typeLabel)}</span><span>${formatDate(item.date)}</span></div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description || "")}</p><div class="card-spacer"></div><div class="card-actions">${action}<button class="btn btn-secondary" data-share="${escapeHtml(item.id)}">مشاركة</button>${favoriteButton(item)}</div></div></article>`;
+      }
+      function renderGrid(
+        targetId,
+        list,
+        emptyText = "لا يوجد محتوى مطابق حالياً.",
+      ) {
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        target.innerHTML = list.length
+          ? list.map(cardMarkup).join("")
+          : `<div class="empty-state"><strong>${escapeHtml(emptyText)}</strong><p>جرّب تغيير كلمات البحث أو إضافة محتوى جديد.</p></div>`;
+      }
+      function sortNewest(list) {
+        return [...list].sort(
+          (a, b) => new Date(b.date || 0) - new Date(a.date || 0),
+        );
+      }
+      function renderHome() {
+        const articles = sortNewest(items.filter((x) => x.type === "articles"));
+        const videos = sortNewest(items.filter((x) => x.type === "videos"));
+        document.getElementById("homeCategories").innerHTML = sections
+          .filter((x) => x.id !== "home")
+          .map(
+            (s) =>
+              `<button class="category-card" data-go="${s.id}"><span class="category-icon">${s.icon}</span><span><strong>${s.label}</strong><small>استكشف المحتوى ←</small></span></button>`,
+          )
+          .join("");
+        renderGrid("homeArticles", articles.slice(0, 3));
+        renderGrid("homeVideos", videos.slice(0, 3));
+        document.getElementById("statArticles").textContent =
+          arabicDigits.format(
+            items.filter((x) => ["articles", "lessons"].includes(x.type))
+              .length,
+          );
+        document.getElementById("statVideos").textContent = arabicDigits.format(
+          videos.length,
+        );
+        document.getElementById("statPrograms").textContent =
+          arabicDigits.format(
+            items.filter((x) => x.type === "programs").length,
+          );
+      }
+      function fillSelect(selectId, list, label) {
+        const select = document.getElementById(selectId);
+        if (!select) return;
+        const value = select.value || "all";
+        const unique = [
+          ...new Set(list.map((x) => x.category).filter(Boolean)),
+        ];
+        select.innerHTML =
+          `<option value="all">${label}</option>` +
+          unique
+            .map(
+              (c) =>
+                `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`,
+            )
+            .join("");
+        if (unique.includes(value)) select.value = value;
+      }
+      function filtered(list, query, category) {
+        const q = (query || "").trim().toLocaleLowerCase("ar");
+        return list.filter(
+          (item) =>
+            (!category || category === "all" || item.category === category) &&
+            (!q ||
+              [
+                item.title,
+                item.description,
+                item.body,
+                item.category,
+                item.author,
+              ]
+                .join(" ")
+                .toLocaleLowerCase("ar")
+                .includes(q)),
+        );
+      }
+      function renderArticles() {
+        const list = items.filter((x) => x.type === "articles");
+        fillSelect("articleCategory", list, "كل التصنيفات");
+        const select = document.getElementById("articleCategory"),
+          query = document.getElementById("articleSearch").value;
+        let filteredItems = filtered(list, query, select.value);
+        filteredItems = sortNewest(filteredItems);
+        if (document.getElementById("articleSort").value === "oldest")
+          filteredItems.reverse();
+        const pages = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
+        articlePage = Math.min(articlePage, pages);
+        renderGrid(
+          "articleGrid",
+          filteredItems.slice(
+            (articlePage - 1) * PAGE_SIZE,
+            articlePage * PAGE_SIZE,
+          ),
+          "لم نعثر على مقالات بهذه المواصفات.",
+        );
+        renderPagination(pages);
+      }
+      function renderPagination(pages) {
+        const el = document.getElementById("articlePagination");
+        if (!el) return;
+        el.innerHTML =
+          pages > 1
+            ? Array.from(
+                { length: pages },
+                (_, i) =>
+                  `<button class="${articlePage === i + 1 ? "active" : ""}" data-page="${i + 1}">${arabicDigits.format(i + 1)}</button>`,
+              ).join("")
+            : "";
+      }
+      function renderVideos() {
+        const list = items.filter((x) => x.type === "videos");
+        fillSelect("videoCategory", list, "كل القوائم والتصنيفات");
+        renderGrid(
+          "videoGrid",
+          sortNewest(
+            filtered(
+              list,
+              document.getElementById("videoSearch").value,
+              document.getElementById("videoCategory").value,
+            ),
+          ),
+          "لا توجد فيديوهات مطابقة.",
+        );
+      }
+      function renderPrograms() {
+        const list = items.filter((x) => x.type === "programs");
+        fillSelect("programCategory", list, "كل التصنيفات");
+        let found = filtered(
+          list,
+          document.getElementById("programSearch").value,
+          document.getElementById("programCategory").value,
+        );
+        if (document.getElementById("programSort").value === "name")
+          found.sort((a, b) => a.title.localeCompare(b.title, "ar"));
+        else found = sortNewest(found);
+        renderGrid("programGrid", found, "لا توجد برامج مطابقة.");
+      }
+      function renderLessons() {
+        document.getElementById("lessonList").innerHTML = lessons
+          .map(
+            (lesson, i) =>
+              `<article class="lesson-row"><span class="lesson-number">${lesson.icon}</span><div style="flex:1"><h3>${lesson.title}</h3><p>${lesson.description}</p></div><span class="tag">${lesson.level}</span><span style="color:var(--muted);font-size:.8rem">${lesson.duration}</span><button class="btn btn-secondary" data-go="${lesson.target}">ابدأ</button></article>`,
+          )
+          .join("");
+      }
+      function renderNews() {
+        const list = sortNewest(items.filter((x) => x.type === "news"));
+        document.getElementById("newsList").innerHTML =
+          list
+            .map(
+              (x) =>
+                `<article class="news-line"><div class="card-meta"><span class="tag">${escapeHtml(x.category || "تحديث")}</span><span>${formatDate(x.date)}</span></div><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.description)}</p><button class="text-link" data-open-item="${escapeHtml(x.id)}">اقرأ التفاصيل ←</button></article>`,
+            )
+            .join("") ||
+          '<div class="empty-state">لا توجد تحديثات حالياً.</div>';
+      }
+      function renderReviews() {
+        renderGrid(
+          "reviewGrid",
+          sortNewest(items.filter((x) => x.type === "reviews")),
+        );
+      }
+      function showArticle(id) {
+        const item = items.find((x) => x.id === id);
+        if (!item) {
+          navigate("not-found");
+          return;
+        }
+        const paragraphs = (item.body || item.description || "")
+          .split(/\n\n/)
+          .map((block) => {
+            if (block.startsWith("## "))
+              return `<h2>${escapeHtml(block.slice(3))}</h2>`;
+            return `<p>${escapeHtml(block)}</p>`;
+          })
+          .join("");
+        document.getElementById("articleDetail").innerHTML =
+          `<div class="breadcrumb"><button data-go="home">الرئيسية</button> / <button data-go="articles">المقالات</button> / ${escapeHtml(item.category || "مقال")}</div><div class="article-layout"><article class="article-main"><div class="card-meta"><span class="tag">${escapeHtml(item.category || "مقال")}</span><span>${formatDate(item.date)}</span><span>بقلم ${escapeHtml(item.author || "فريق التحرير")}</span></div><h1>${escapeHtml(item.title)}</h1><p class="lead">${escapeHtml(item.description || "")}</p>${item.image ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">` : ""}<div class="article-content">${paragraphs}</div><div class="card-actions"><button class="btn btn-secondary" data-share="${escapeHtml(item.id)}">مشاركة المقال</button><button class="btn btn-secondary" data-copy="${escapeHtml(item.id)}">نسخ الرابط</button>${favoriteButton(item)}</div><div style="display:flex;justify-content:space-between;margin-top:25px"><button class="text-link" data-go="articles">← المقالات</button><button class="text-link" data-go="home">الرئيسية</button></div></article><aside class="article-aside"><h3>في هذا المقال</h3><a href="#main">نظرة عامة</a><a href="#main">مفاهيم أساسية</a><a href="#main">خطوات عملية</a><hr style="border:0;border-top:1px solid var(--line)"><strong>اقرأ أيضاً</strong>${sortNewest(
+            items.filter((x) => x.type === "articles" && x.id !== id),
+          )
+            .slice(0, 3)
+            .map(
+              (x) =>
+                `<a href="#" data-open-article="${escapeHtml(x.id)}">${escapeHtml(x.title)}</a>`,
+            )
+            .join("")}</aside></div>`;
+        navigate("article-detail");
+      }
+      function showVideo(id) {
+        const item = items.find((x) => x.id === id);
+        if (!item) return;
+        const videoId = extractYoutubeId(item.videoUrl || "");
+        if (!videoId) {
+          toast("رابط يوتيوب غير صالح أو لا يحتوي على معرّف فيديو.", "error");
+          return;
+        }
+        openGeneric(
+          item.title,
+          `<div class="video-player"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}" title="${escapeHtml(item.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>${escapeHtml(item.description || "")}</p><div class="card-meta">${escapeHtml(item.category || "فيديو")} · ${formatDate(item.date)}</div>`,
+        );
+      }
+      function extractYoutubeId(url) {
+        try {
+          const parsed = new URL(url);
+          if (parsed.hostname === "youtu.be")
+            return parsed.pathname.slice(1).split("/")[0];
+          if (parsed.hostname.endsWith("youtube.com")) {
+            if (parsed.pathname === "/watch")
+              return parsed.searchParams.get("v");
+            const match = parsed.pathname.match(
+              /^\/(?:embed|shorts)\/([^/?]+)/,
+            );
+            return match ? match[1] : null;
+          }
+        } catch (e) {}
+        return null;
+      }
+      function openGeneric(title, html) {
+        document.getElementById("genericModalTitle").textContent = title;
+        document.getElementById("genericModalBody").innerHTML = html;
+        openModal("genericModal");
+      }
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.classList.remove("open");
+        if (!document.querySelector(".modal-backdrop.open"))
+          document.body.style.overflow = "";
+      }
+      function openDrawer() {
+        document.getElementById("drawer").classList.add("open");
+        document.getElementById("drawerBackdrop").classList.add("open");
+      }
+      function closeDrawer() {
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      }
+      function showProgram(id) {
+        const item = items.find((x) => x.id === id);
+        if (!item) return;
+        openGeneric(
+          item.title,
+          `<div class="article-layout"><div><p>${escapeHtml(item.description || "")}</p><p>${escapeHtml(item.details || "")}</p><div class="program-details"><div class="detail"><small>الإصدار</small><strong>${escapeHtml(item.version || "غير محدد")}</strong></div><div class="detail"><small>حجم الملف</small><strong>${escapeHtml(item.size || "راجع المصدر")}</strong></div><div class="detail"><small>النظام</small><strong>${escapeHtml(item.os || "راجع المصدر")}</strong></div><div class="detail"><small>التصنيف</small><strong>${escapeHtml(item.category || "عام")}</strong></div></div><button class="btn btn-primary" data-start-download="${escapeHtml(item.id)}">بدء العدّ للتنزيل</button> <button class="btn btn-secondary" data-copy-url="${escapeHtml(item.id)}">نسخ رابط المصدر</button></div><div class="notice">يبدأ العد التنازلي بعد اختيارك. سيتم فتح رابط الطرف الثالث في تبويب جديد.</div></div>`,
+        );
+      }
+      function startDownload(id) {
+        const item = items.find((x) => x.id === id);
+        if (!item) return;
+        if (!isSafeUrl(item.downloadUrl)) {
+          toast("أضف رابط تنزيل صالحاً يبدأ بـ HTTPS أولاً.", "error");
+          return;
+        }
+        const html = `<p>سيصبح رابط ${escapeHtml(item.title)} متاحاً بعد انتهاء العد.</p><div class="countdown-number" id="countdownNumber">١٠</div><div class="countdown-track"><span id="countdownBar"></span></div><p class="download-status" id="downloadStatus">يرجى الانتظار قبل المتابعة...</p><div style="display:flex;justify-content:center;gap:10px;margin-top:18px"><button class="btn btn-secondary" id="cancelDownload">إلغاء والعودة</button><a class="btn btn-primary" id="downloadNow" href="${escapeHtml(item.downloadUrl)}" target="_blank" rel="noopener noreferrer" hidden>فتح رابط التنزيل</a></div>`;
+        openGeneric("التحضير للتنزيل", html);
+        let remaining = 10;
+        const interval = setInterval(() => {
+          remaining--;
+          const num = document.getElementById("countdownNumber"),
+            bar = document.getElementById("countdownBar"),
+            status = document.getElementById("downloadStatus"),
+            link = document.getElementById("downloadNow");
+          if (!num) {
+            clearInterval(interval);
+            return;
+          }
+          num.textContent = arabicDigits.format(Math.max(remaining, 0));
+          bar.style.width = `${(10 - remaining) * 10}%`;
+          if (remaining <= 0) {
+            clearInterval(interval);
+            status.textContent =
+              "أصبح رابط التنزيل متاحاً. تحقق من المصدر قبل فتحه.";
+            link.hidden = false;
+            document.getElementById("cancelDownload").textContent = "إغلاق";
+          }
+        }, 1000);
+        activeDownload = interval;
+      }
+      function isSafeUrl(value) {
+        try {
+          const u = new URL(value);
+          return ["https:", "http:"].includes(u.protocol);
+        } catch (e) {
+          return false;
+        }
+      }
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          toast("تم نسخ الرابط.", "success");
+        } catch (e) {
+          const input = document.createElement("textarea");
+          input.value = text;
+          document.body.append(input);
+          input.select();
+          document.execCommand("copy");
+          input.remove();
+          toast("تم نسخ الرابط.", "success");
+        }
+      }
+      function itemUrl(item) {
+        return `${location.origin}${location.pathname}#article-${encodeURIComponent(item.id)}`;
+      }
+      async function shareItem(id) {
+        const item = items.find((x) => x.id === id);
+        if (!item) return;
+        const url = itemUrl(item);
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: item.title,
+              text: item.description || "",
+              url,
+            });
+          } catch (e) {
+            if (e.name !== "AbortError") copyText(url);
+          }
+        } else copyText(url);
+      }
+      function searchEverywhere(query) {
+        const q = query.trim();
+        if (!q) {
+          toast("اكتب كلمة أو عبارة للبحث.", "error");
+          return;
+        }
+        document.getElementById("resultsSearch").value = q;
+        renderSearch(q);
+        navigate("search");
+      }
+      function renderSearch(query) {
+        const q = (query || "").trim().toLocaleLowerCase("ar");
+        document.getElementById("searchSummary").textContent = q
+          ? `نتائج البحث عن: «${query}»`
+          : "اكتب كلمة للبحث في محتوى المدونة.";
+        const found = items.filter((x) =>
+          [x.title, x.description, x.body, x.category, x.author]
+            .join(" ")
+            .toLocaleLowerCase("ar")
+            .includes(q),
+        );
+        renderGrid(
+          "searchGrid",
+          sortNewest(found),
+          "لم نعثر على نتائج. جرّب كلمة أخرى.",
+        );
+      }
+      function toggleFavorite(id) {
+        if (favorites.includes(id)) {
+          favorites = favorites.filter((x) => x !== id);
+          toast("أزيل المحتوى من المحفوظات.");
+        } else {
+          favorites.push(id);
+          toast("أضيف المحتوى إلى المحفوظات.", "success");
+        }
+        persistFavorites();
+        refreshCurrentView();
+      }
+      function refreshCurrentView() {
+        renderHome();
+        if (currentView === "articles") renderArticles();
+        if (currentView === "videos") renderVideos();
+        if (currentView === "programs") renderPrograms();
+        if (currentView === "reviews") renderReviews();
+        if (currentView === "search")
+          renderSearch(document.getElementById("resultsSearch").value);
+      }
+      function showFavorites() {
+        const found = items.filter((x) => favorites.includes(x.id));
+        openGeneric(
+          "المحتوى المحفوظ",
+          `<div class="content-grid">${found.length ? found.map(cardMarkup).join("") : '<div class="empty-state">لم تحفظ أي محتوى بعد.</div>'}</div>`,
+        );
+      }
+      function openAdmin() {
+        document.getElementById("adminPanel").classList.add("open");
+        document.body.style.overflow = "hidden";
+        renderAdminDashboard();
+      }
+      function closeAdmin() {
+        document.getElementById("adminPanel").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function renderAdminDashboard() {
+        const host = document.getElementById("adminContent");
+        host.innerHTML = `<h2>نظرة عامة</h2><p style="color:var(--muted)">المحتوى محفوظ في التخزين المحلي لهذا المتصفح فقط.</p><div class="admin-cards"><div class="admin-kpi"><small>كل المحتوى</small><strong>${arabicDigits.format(items.length)}</strong></div><div class="admin-kpi"><small>المقالات</small><strong>${arabicDigits.format(items.filter((x) => x.type === "articles").length)}</strong></div><div class="admin-kpi"><small>البرامج</small><strong>${arabicDigits.format(items.filter((x) => x.type === "programs").length)}</strong></div></div><button class="btn btn-primary" data-admin-tab="editor">＋ إضافة محتوى</button><button class="btn btn-secondary" data-admin-tab="content">إدارة المحتوى</button><div class="upload-note" style="margin-top:18px">تنبيه: كلمة المرور موجودة داخل الشيفرة، والملفات والبيانات لا تُنشر على الإنترنت. استخدم خادماً ومصادقة حقيقية للإنتاج.</div>`;
+      }
+      function renderAdminItems() {
+        const host = document.getElementById("adminContent");
+        host.innerHTML = `<div class="section-head"><div><h2>إدارة المحتوى</h2><p>المجموع: ${arabicDigits.format(items.length)}</p></div><button class="btn btn-primary" data-admin-tab="editor">إضافة عنصر</button></div><div class="admin-items">${items.length ? items.map((item) => `<div class="admin-item"><div class="admin-item-info"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(typeName(item.type))} · ${escapeHtml(item.category || "بلا تصنيف")} · ${formatDate(item.date)}</small></div><div class="admin-item-actions"><button data-edit="${escapeHtml(item.id)}">تعديل</button><button data-delete="${escapeHtml(item.id)}">حذف</button></div></div>`).join("") : '<div class="empty-state">لا يوجد محتوى.</div>'}</div>`;
+      }
+      function typeName(type) {
+        return (
+          {
+            articles: "مقال",
+            videos: "فيديو",
+            programs: "برنامج",
+            news: "خبر",
+            reviews: "مراجعة",
+          }[type] || "محتوى"
+        );
+      }
+      function editorForm(item = {}) {
+        editingId = item.id || null;
+        const type = item.type || "articles";
+        const html = `<h2>${editingId ? "تعديل المحتوى" : "إضافة محتوى جديد"}</h2><form id="contentForm"><div class="form-grid"><div class="form-group"><label for="contentType">نوع المحتوى</label><select class="form-control" id="contentType" name="type"><option value="articles">مقال</option><option value="videos">فيديو</option><option value="programs">برنامج أو تطبيق</option><option value="lessons">شرح أو درس</option><option value="news">خبر أو تحديث</option><option value="reviews">مراجعة</option></select></div><div class="form-group"><label for="contentCategory">التصنيف</label><input class="form-control" id="contentCategory" name="category" list="categoryOptions" value="${escapeHtml(item.category || "")}" required><datalist id="categoryOptions">${Object.values(
+          categories,
+        )
+          .flat()
+          .map((c) => `<option value="${escapeHtml(c)}">`)
+          .join(
+            "",
+          )}</datalist></div><div class="form-group full"><label for="contentTitle">العنوان</label><input class="form-control" id="contentTitle" name="title" required maxlength="140" value="${escapeHtml(item.title || "")}"></div><div class="form-group full"><label for="contentDescription">الوصف المختصر</label><textarea class="form-control" id="contentDescription" name="description" maxlength="500" required>${escapeHtml(item.description || "")}</textarea></div><div class="form-group full"><label for="contentBody">النص الكامل / تفاصيل البرنامج</label><textarea class="form-control" id="contentBody" name="body" maxlength="12000">${escapeHtml(item.body || item.details || "")}</textarea></div><div class="form-group"><label for="contentDate">تاريخ النشر</label><input class="form-control" id="contentDate" name="date" type="date" value="${escapeHtml(item.date || new Date().toISOString().slice(0, 10))}" required></div><div class="form-group"><label for="contentAuthor">اسم الكاتب</label><input class="form-control" id="contentAuthor" name="author" value="${escapeHtml(item.author || "فريق التحرير")}" maxlength="80"></div><div class="form-group full"><label for="contentImage">رابط صورة (اختياري)</label><input class="form-control" id="contentImage" name="image" type="url" placeholder="https://..." value="${escapeHtml(item.image || "")}"></div><div class="form-group full" data-fields="videos"><label for="contentVideo">رابط يوتيوب</label><input class="form-control" id="contentVideo" name="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." value="${escapeHtml(item.videoUrl || "")}"></div><div class="form-group" data-fields="programs"><label for="contentVersion">الإصدار</label><input class="form-control" id="contentVersion" name="version" value="${escapeHtml(item.version || "")}"></div><div class="form-group" data-fields="programs"><label for="contentSize">حجم الملف</label><input class="form-control" id="contentSize" name="size" value="${escapeHtml(item.size || "")}"></div><div class="form-group" data-fields="programs"><label for="contentOs">النظام المدعوم</label><input class="form-control" id="contentOs" name="os" value="${escapeHtml(item.os || "")}"></div><div class="form-group full" data-fields="programs"><label for="contentDownload">رابط التحميل / الموقع الرسمي</label><input class="form-control" id="contentDownload" name="downloadUrl" type="url" placeholder="https://..." value="${escapeHtml(item.downloadUrl || "")}"></div><div class="form-group full"><label><input type="checkbox" name="featured" ${item.featured ? "checked" : ""}> محتوى مميز</label></div><div class="form-group full"><div class="upload-note">اختيار الملفات مدعوم للمعاينة والصورة فقط. لتجنب امتلاء LocalStorage، تُحفظ الصور الصغيرة جداً كبيانات محلية؛ ارفع الملفات الكبيرة إلى خدمة تخزين خلفية في المنتج الحقيقي.</div><label for="localFile">اختيار صورة من الجهاز (حد أقصى 1 ميغابايت)</label><input class="form-control" id="localFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></div></div><div class="card-actions" style="margin-top:18px"><button class="btn btn-primary" type="submit">${editingId ? "حفظ التعديلات" : "حفظ المحتوى"}</button><button class="btn btn-secondary" type="button" id="previewContent">معاينة</button><button class="btn btn-secondary" type="button" data-admin-tab="content">إلغاء</button></div></form>`;
+        document.getElementById("adminContent").innerHTML = html;
+        document.getElementById("contentType").value = type;
+        updateConditionalFields();
+        document
+          .getElementById("contentType")
+          .addEventListener("change", updateConditionalFields);
+      }
+      function updateConditionalFields() {
+        const type = document.getElementById("contentType").value;
+        document
+          .querySelectorAll("[data-fields]")
+          .forEach(
+            (el) =>
+              (el.style.display = el.dataset.fields === type ? "flex" : "none"),
+          );
+      }
+      function handleContentSubmit(form) {
+        const fd = new FormData(form);
+        const type = fd.get("type");
+        const old = items.find((x) => x.id === editingId) || {};
+        const item = {
+          ...old,
+          id:
+            editingId ||
+            `item-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          type,
+          title: String(fd.get("title")).trim(),
+          category: String(fd.get("category")).trim(),
+          description: String(fd.get("description")).trim(),
+          body: String(fd.get("body") || "").trim(),
+          date: String(fd.get("date")),
+          author: String(fd.get("author") || "").trim(),
+          image: String(fd.get("image") || "").trim(),
+          featured: fd.has("featured"),
+        };
+        if (type === "videos")
+          item.videoUrl = String(fd.get("videoUrl") || "").trim();
+        if (type === "programs") {
+          item.version = String(fd.get("version") || "");
+          item.size = String(fd.get("size") || "");
+          item.os = String(fd.get("os") || "");
+          item.downloadUrl = String(fd.get("downloadUrl") || "").trim();
+          item.details = item.body;
+          if (!isSafeUrl(item.downloadUrl)) {
+            toast("أدخل رابطاً صالحاً يبدأ بـ HTTPS للبرنامج.", "error");
+            return;
+          }
+        }
+        const file = document.getElementById("localFile").files[0];
+        if (file) {
+          if (
+            !/^image\/(png|jpeg|webp|gif)$/.test(file.type) ||
+            file.size > 1024 * 1024
+          ) {
+            toast("نوع الصورة غير مدعوم أو تجاوز حجمها ١ ميغابايت.", "error");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            item.image = reader.result;
+            saveItem(item);
+          };
+          reader.readAsDataURL(file);
+        } else saveItem(item);
+      }
+      function saveItem(item) {
+        if (
+          item.image &&
+          !item.image.startsWith("data:") &&
+          !isSafeUrl(item.image)
+        ) {
+          toast("رابط الصورة غير صالح.", "error");
+          return;
+        }
+        if (editingId) {
+          items = items.map((x) => (x.id === editingId ? item : x));
+          toast("تم تحديث المحتوى.", "success");
+        } else {
+          items.unshift(item);
+          toast("تمت إضافة المحتوى.", "success");
+        }
+        persistItems();
+        editingId = null;
+        renderAdminItems();
+        refreshCurrentView();
+      }
+      function deleteItem(id) {
+        const item = items.find((x) => x.id === id);
+        if (!item) return;
+        if (
+          !confirm(
+            `هل تريد حذف «${item.title}»؟ لا يمكن التراجع عن هذا الإجراء.`,
+          )
+        )
+          return;
+        items = items.filter((x) => x.id !== id);
+        favorites = favorites.filter((x) => x !== id);
+        persistItems();
+        persistFavorites();
+        renderAdminItems();
+        refreshCurrentView();
+        toast("تم حذف المحتوى.", "success");
+      }
+      function previewForm() {
+        const form = document.getElementById("contentForm");
+        if (!form.reportValidity()) return;
+        const fd = new FormData(form);
+        openGeneric(
+          `معاينة: ${fd.get("title")}`,
+          `<div class="card-meta"><span class="tag">${escapeHtml(fd.get("category"))}</span><span>${formatDate(fd.get("date"))}</span></div><h2>${escapeHtml(fd.get("title"))}</h2><p>${escapeHtml(fd.get("description"))}</p><div>${escapeHtml(fd.get("body") || "")}</div><p class="notice">هذه معاينة محلية قبل الحفظ.</p>`,
+        );
+      }
+      function adminTab(tab) {
+        document
+          .querySelectorAll(".admin-side button")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.adminTab === tab),
+          );
+        if (tab === "dashboard") renderAdminDashboard();
+        if (tab === "content") renderAdminItems();
+        if (tab === "editor") editorForm();
+        if (tab === "storage") renderStorageInfo();
+      }
+      function renderStorageInfo() {
+        document.getElementById("adminContent").innerHTML =
+          `<h2>الملفات والتخزين</h2><p>تُحفظ البيانات في LocalStorage ضمن هذا المتصفح والجهاز، ولا تنتقل تلقائياً إلى زوار آخرين.</p><div class="notice">لا يناسب LocalStorage الملفات الكبيرة أو البيانات الحساسة. النشر العام ورفع الملفات يتطلبان Backend، ومصادقة حقيقية، وخدمة تخزين مناسبة.</div><div class="card-actions" style="margin-top:18px"><button class="btn btn-secondary" id="exportData">تصدير نسخة JSON</button><label class="btn btn-secondary" for="importData">استيراد JSON</label><input id="importData" type="file" accept="application/json" hidden><button class="btn btn-danger" id="resetData">إعادة المحتوى التجريبي</button></div><p style="color:var(--muted);font-size:.84rem">حجم البيانات الحالية: ${arabicDigits.format(new Blob([JSON.stringify(items)]).size)} بايت تقريباً.</p>`;
+      }
+      function exportData() {
+        const blob = new Blob([JSON.stringify(items, null, 2)], {
+          type: "application/json",
+        });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "مدونة-المبرمج-نسخة-احتياطية.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      }
+      function importData(file) {
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+          toast("حجم ملف النسخة الاحتياطية أكبر من ٢ ميغابايت.", "error");
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (
+              !Array.isArray(data) ||
+              data.some((x) => !x.id || !x.title || !x.type)
+            ) {
+              throw new Error("invalid");
+            }
+            items = data;
+            persistItems();
+            refreshCurrentView();
+            renderAdminItems();
+            toast("تم استيراد المحتوى.", "success");
+          } catch (e) {
+            toast("ملف JSON غير صالح أو تنسيقه غير مدعوم.", "error");
+          }
+        };
+        reader.readAsText(file);
+      }
+      /* أحداث واجهة الصفحة */
+      document.addEventListener("click", (event) => {
+        const go = event.target.closest("[data-go]");
+        if (go) {
+          event.preventDefault();
+          navigate(go.dataset.go);
+          return;
+        }
+        const top = event.target.closest("[data-top]");
+        if (top) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const close = event.target.closest("[data-close]");
+        if (close) {
+          closeModal(close.dataset.close);
+          return;
+        }
+        const openArticle = event.target.closest("[data-open-article]");
+        if (openArticle) {
+          event.preventDefault();
+          showArticle(openArticle.dataset.openArticle);
+          return;
+        }
+        const watch = event.target.closest("[data-watch-video]");
+        if (watch) {
+          showVideo(watch.dataset.watchVideo);
+          return;
+        }
+        const download = event.target.closest("[data-download]");
+        if (download) {
+          showProgram(download.dataset.download);
+          return;
+        }
+        const start = event.target.closest("[data-start-download]");
+        if (start) {
+          startDownload(start.dataset.startDownload);
+          return;
+        }
+        const favorite = event.target.closest("[data-favorite]");
+        if (favorite) {
+          toggleFavorite(favorite.dataset.favorite);
+          return;
+        }
+        const share = event.target.closest("[data-share]");
+        if (share) {
+          shareItem(share.dataset.share);
+          return;
+        }
+        const copy = event.target.closest("[data-copy]");
+        if (copy) {
+          const item = items.find((x) => x.id === copy.dataset.copy);
+          if (item) copyText(itemUrl(item));
+          return;
+        }
+        const copyUrl = event.target.closest("[data-copy-url]");
+        if (copyUrl) {
+          const item = items.find((x) => x.id === copyUrl.dataset.copyUrl);
+          if (item) copyText(item.downloadUrl);
+          return;
+        }
+        const openItem = event.target.closest("[data-open-item]");
+        if (openItem) {
+          const item = items.find((x) => x.id === openItem.dataset.openItem);
+          if (item)
+            openGeneric(
+              item.title,
+              `<p>${escapeHtml(item.description || "")}</p><p>${escapeHtml(item.body || "")}</p><div class="card-meta">${escapeHtml(item.category || "")} · ${formatDate(item.date)}</div>`,
+            );
+          return;
+        }
+        const admin = event.target.closest("[data-admin-tab]");
+        if (admin) {
+          adminTab(admin.dataset.adminTab);
+          return;
+        }
+        const edit = event.target.closest("[data-edit]");
+        if (edit) {
+          editorForm(items.find((x) => x.id === edit.dataset.edit) || {});
+          return;
+        }
+        const del = event.target.closest("[data-delete]");
+        if (del) {
+          deleteItem(del.dataset.delete);
+          return;
+        }
+        const page = event.target.closest("[data-page]");
+        if (page) {
+          articlePage = Number(page.dataset.page);
+          renderArticles();
+          return;
+        }
+        const query = event.target.closest("[data-query]");
+        if (query) {
+          document.getElementById("globalSearch").value = query.dataset.query;
+          searchEverywhere(query.dataset.query);
+          return;
+        }
+        const cancel = event.target.closest("#cancelDownload");
+        if (cancel) {
+          if (activeDownload) clearInterval(activeDownload);
+          closeModal("genericModal");
+          return;
+        }
+      });
+      document
+        .getElementById("openDrawer")
+        .addEventListener("click", openDrawer);
+      document
+        .getElementById("closeDrawer")
+        .addEventListener("click", closeDrawer);
+      document
+        .getElementById("drawerBackdrop")
+        .addEventListener("click", closeDrawer);
+      document
+        .getElementById("openLogin")
+        .addEventListener("click", () => openModal("loginModal"));
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        localStorage.setItem(
+          "bloggerTheme",
+          document.body.classList.contains("dark") ? "dark" : "light",
+        );
+      });
+      document.getElementById("headerSearch").addEventListener("click", () => {
+        navigate("home");
+        document.getElementById("globalSearch").focus();
+      });
+      document
+        .getElementById("searchButton")
+        .addEventListener("click", () =>
+          searchEverywhere(document.getElementById("globalSearch").value),
+        );
+      document
+        .getElementById("globalSearch")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") searchEverywhere(e.target.value);
+        });
+      document.getElementById("articleSearch").addEventListener("input", () => {
+        articlePage = 1;
+        renderArticles();
+      });
+      document
+        .getElementById("articleCategory")
+        .addEventListener("change", renderArticles);
+      document
+        .getElementById("articleSort")
+        .addEventListener("change", renderArticles);
+      document
+        .getElementById("videoSearch")
+        .addEventListener("input", renderVideos);
+      document
+        .getElementById("videoCategory")
+        .addEventListener("change", renderVideos);
+      document
+        .getElementById("programSearch")
+        .addEventListener("input", renderPrograms);
+      document
+        .getElementById("programCategory")
+        .addEventListener("change", renderPrograms);
+      document
+        .getElementById("programSort")
+        .addEventListener("change", renderPrograms);
+      document
+        .getElementById("resultsSearch")
+        .addEventListener("input", (e) => renderSearch(e.target.value));
+      document
+        .getElementById("footerFavorites")
+        .addEventListener("click", showFavorites);
+      document
+        .getElementById("toTop")
+        .addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" }),
+        );
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (document.getElementById("adminPassword").value === "3248579610") {
+            closeModal("loginModal");
+            document.getElementById("adminPassword").value = "";
+            openAdmin();
+          } else toast("كلمة المرور غير صحيحة. حاول مرة أخرى.", "error");
+        });
+      document
+        .getElementById("adminClose")
+        .addEventListener("click", closeAdmin);
+      document.getElementById("adminLogout").addEventListener("click", () => {
+        closeAdmin();
+        toast("تم تسجيل الخروج.", "success");
+      });
+      document
+        .getElementById("adminContent")
+        .addEventListener("click", (event) => {
+          if (event.target.closest("#previewContent")) previewForm();
+          if (event.target.closest("#exportData")) exportData();
+          if (event.target.closest("#resetData")) {
+            if (
+              confirm(
+                "إعادة المحتوى إلى البيانات التجريبية؟ ستُحذف الإضافات المحلية.",
+              )
+            ) {
+              items = structuredClone(initialItems);
+              persistItems();
+              refreshCurrentView();
+              renderAdminDashboard();
+              toast("أعيد المحتوى التجريبي.", "success");
+            }
+          }
+          if (event.target.closest("#importData")) {
+          }
+        });
+      document
+        .getElementById("adminContent")
+        .addEventListener("submit", (event) => {
+          if (event.target.id === "contentForm") {
+            event.preventDefault();
+            handleContentSubmit(event.target);
+          }
+        });
+      document
+        .getElementById("adminContent")
+        .addEventListener("change", (event) => {
+          if (event.target.id === "importData")
+            importData(event.target.files[0]);
+        });
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", (event) => {
+          event.preventDefault();
+          const messages = JSON.parse(
+            localStorage.getItem("bloggerMessages_v1") || "[]",
+          );
+          messages.push({
+            name: document.getElementById("contactName").value,
+            email: document.getElementById("contactEmail").value,
+            message: document.getElementById("contactMessage").value,
+            date: new Date().toISOString(),
+          });
+          localStorage.setItem("bloggerMessages_v1", JSON.stringify(messages));
+          event.target.reset();
+          toast("حُفظت رسالتك تجريبياً على هذا الجهاز فقط.", "success");
+        });
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) =>
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        }),
+      );
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document
+            .querySelectorAll(".modal-backdrop.open")
+            .forEach((m) => closeModal(m.id));
+          closeDrawer();
+          closeAdmin();
+        }
+      });
+      window.addEventListener("scroll", () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? window.scrollY / max : 0;
+        document.getElementById("pageProgress").style.width = `${ratio * 100}%`;
+        document.getElementById("readingProgress").style.width =
+          `${ratio * 100}%`;
+        document
+          .getElementById("toTop")
+          .classList.toggle("visible", window.scrollY > 500);
+      });
+      window.addEventListener("hashchange", () => {
+        const hash = location.hash.slice(1);
+        if (hash.startsWith("article-"))
+          showArticle(decodeURIComponent(hash.slice(8)));
+        else if (sections.some((s) => s.id === hash))
+          navigate(hash, { keepScroll: true });
+        else if (!hash) navigate("home", { keepScroll: true });
+      });
+      /* بدء التطبيق */
+      setupNavigation();
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+      if (localStorage.getItem("bloggerTheme") === "dark")
+        document.body.classList.add("dark");
+      renderHome();
+      if (location.hash.startsWith("#article-"))
+        showArticle(decodeURIComponent(location.hash.slice(9)));
+      else if (location.hash) {
+        const requested = location.hash.slice(1);
+        navigate(
+          sections.some((s) => s.id === requested) ? requested : "not-found",
+          { keepScroll: true },
+        );
+      }
+    </script>
+  </body>
+</html>
